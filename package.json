@@ -1,0 +1,12 @@
+{
+  "name": "david-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "David's portfolio site.",
+  "scripts": {
+    "serve": "serve . -l 5178 -c serve.json"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

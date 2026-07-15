@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discuss a Project — David</title>
+  <meta name="description" content="Tell David about your product or site. Design and development inquiries welcome.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #191919;
+      --muted: #959595;
+      --border: #e4e4e4;
+      --surface: #f5f5f5;
+      --accent: #0a0a0a;
+      --max: 720px;
+      --nav-max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(228, 228, 228, 0.6);
+    }
+
+    .header-inner,
+    .page {
+      width: min(100% - 40px, var(--nav-max));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    .nav a.active {
+      color: var(--text);
+      border: 1px solid var(--text);
+      background: #fff;
+    }
+
+    .page {
+      width: min(100% - 40px, var(--max));
+      padding: 56px 0 96px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+
+    .benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 40px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .benefits li::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--surface)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23191919' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M2.5 6.2 5 8.7 9.5 3.8'/%3E%3C/svg%3E")
+        center/12px no-repeat;
+    }
+
+    form { display: grid; gap: 28px; }
+
+    .field-group { display: grid; gap: 10px; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label,
+    .legend {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .legend { margin-bottom: 4px; display: block; }
+
+    .helper {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 14px 16px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      background: #f0f0f0;
+      box-shadow: 0 0 0 1px #d8d8d8;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .option:hover { background: #f0f0f0; }
+
+    .option input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .submit {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      padding: 15px 24px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .submit:hover { opacity: 0.92; }
+    .submit:active { transform: scale(0.99); }
+
+    .success {
+      display: none;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #f5f5f5;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .success.show { display: block; }
+
+    @media (max-width: 720px) {
+      .field-row,
+      .options-grid { grid-template-columns: 1fr; }
+      .page { padding-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="David home">
+        <img src="ME.png" alt="David">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#about">About Me</a>
+        <a href="/#writing">Writing</a>
+        <a class="active" href="/contact.html">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Tell me about your product</h1>
+    <p class="intro">
+      Share a few details about your product, site, or idea. I’ll review everything and respond within one business day.
+    </p>
+
+    <ul class="benefits">
+      <li>Direct feedback from a developer who handles design and builds</li>
+      <li>No generic sales process</li>
+      <li>Clear next steps if the project is a good fit</li>
+    </ul>
+
+    <div class="success" id="success" role="status">
+      Thanks — your project details were sent. I’ll get back to you within one business day.
+    </div>
+
+    <form name="discuss-project" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact.html?submitted=true">
+      <input type="hidden" name="form-name" value="discuss-project">
+      <p hidden>
+        <label>Don’t fill this out: <input name="bot-field"></label>
+      </p>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Mark Williams" required>
+        </div>
+        <div class="field-group">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" placeholder="mark@company.com" required>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="company">Company/product name or website</label>
+        <input id="company" name="company" type="text" placeholder="e.g. acme.com or linkedin.com/company/acme">
+        <p class="helper">If you don’t have a website, share your company name or LinkedIn page.</p>
+      </div>
+
+      <fieldset class="field-group" style="border:0;margin:0;padding:0;">
+        <legend class="legend">What do you need help with?</legend>
+        <div class="options-grid">
+          <label class="option"><input type="checkbox" name="services" value="Focused build sprint">Focused build sprint</label>
+          <label class="option"><input type="checkbox" name="services" value="New product design">New product design</label>
+          <label class="option"><input type="checkbox" name="services" value="Product redesign">Product redesign</label>
+          <label class="option"><input type="checkbox" name="services" value="Full site rebuild & rebrand">Full site rebuild &amp; rebrand</label>
+          <label class="option"><input type="checkbox" name="services" value="Mirror & deploy static site">Mirror &amp; deploy static site</label>
+          <label class="option"><input type="checkbox" name="services" value="Web app development">Web app development</label>
+          <label class="option"><input type="checkbox" name="services" value="UX audit">UX audit</label>
+          <label class="option"><input type="checkbox" name="services" value="Design system">Design system</label>
+          <label class="option"><input type="checkbox" name="services" value="Fractional design & dev support">Fractional design &amp; dev support</label>
+          <label class="option"><input type="checkbox" name="services" value="Not sure yet">Not sure yet</label>
+        </div>
+      </fieldset>
+
+      <div class="field-group">
+        <label for="problem">What problem are you trying to solve?</label>
+        <textarea id="problem" name="problem" placeholder="Tell me about your site, project requirements, and when you'd like to start." required></textarea>
+      </div>
+
+      <fieldset class="field-group" style="border:0;margin:0;padding:0;">
+        <legend class="legend">How did you hear about me?</legend>
+        <div class="options-grid">
+          <label class="option"><input type="radio" name="referral" value="X / Twitter">X / Twitter</label>
+          <label class="option"><input type="radio" name="referral" value="Dribbble">Dribbble</label>
+          <label class="option"><input type="radio" name="referral" value="LinkedIn">LinkedIn</label>
+          <label class="option"><input type="radio" name="referral" value="Peerlist">Peerlist</label>
+          <label class="option"><input type="radio" name="referral" value="Layers">Layers</label>
+          <label class="option"><input type="radio" name="referral" value="Google Search">Google Search</label>
+          <label class="option"><input type="radio" name="referral" value="Reference">Reference</label>
+          <label class="option"><input type="radio" name="referral" value="Other">Other</label>
+        </div>
+      </fieldset>
+
+      <div class="field-group">
+        <label for="referrer">Who referred you?</label>
+        <input id="referrer" name="referrer" type="text" placeholder="Enter their name or company">
+      </div>
+
+      <button class="submit" type="submit">Submit project details</button>
+    </form>
+  </main>
+
+  <script>
+    if (new URLSearchParams(location.search).get("submitted") === "true") {
+      document.getElementById("success").classList.add("show");
+      document.querySelector("form").style.display = "none";
+    }
+  </script>
+</body>
+</html>

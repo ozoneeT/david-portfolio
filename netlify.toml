@@ -1,0 +1,37 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/work"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/writings"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/writing"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/testimonials"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/changelog"
+  to = "/index.html"
+  status = 200
