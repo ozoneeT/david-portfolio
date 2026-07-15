@@ -263,8 +263,12 @@
     max-height: none !important;
   }
   #work .framer-RCSUo.framer-v-xolox6 .framer-342q5x {
-    min-height: 280px !important;
+    min-height: 420px !important;
     max-height: none !important;
+    height: auto !important;
+    --framer-aspect-ratio-supported: auto !important;
+    aspect-ratio: auto !important;
+    flex: none !important;
   }
   #work .framer-RCSUo .framer-342q5x [data-framer-background-image-wrapper] {
     position: relative !important;
@@ -398,6 +402,40 @@
   #work .david-project-link:hover .framer-342q5x img {
     transform: scale(1.015);
     filter: brightness(0.97);
+  }
+
+  @media (max-width: 809.98px) {
+    #work .framer-RCSUo.framer-v-xolox6 {
+      width: 100% !important;
+      max-width: 100% !important;
+      gap: 20px !important;
+    }
+    #work .framer-RCSUo.framer-v-xolox6 .framer-t0emmt,
+    #work .framer-RCSUo.framer-v-xolox6 .framer-t0emmt[data-framer-name="Image Wrapper"] {
+      padding: 14px 10px !important;
+    }
+    #work .framer-RCSUo.framer-v-xolox6 .framer-342q5x {
+      width: 100% !important;
+      min-height: 460px !important;
+      height: auto !important;
+      --framer-aspect-ratio-supported: auto !important;
+      aspect-ratio: auto !important;
+    }
+    #work .framer-RCSUo.framer-v-xolox6 .framer-342q5x [data-framer-background-image-wrapper] {
+      min-height: 430px !important;
+      height: auto !important;
+    }
+    #work .framer-RCSUo.framer-v-xolox6 .framer-342q5x img {
+      width: 100% !important;
+      min-height: 420px !important;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+    }
+    #work .framer-RCSUo [data-framer-name="Project Content"] {
+      padding: 0 16px !important;
+    }
   }
 </style>
 <style id="david-ux-fixes">
