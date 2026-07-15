@@ -2,7 +2,7 @@
   "name": "david-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "David's portfolio site.",
+  "description": "idavidportfolio — David's portfolio of shipped web products, product design, and full-stack builds.",
   "scripts": {
     "serve": "serve . -l 5178 -c serve.json"
   },
